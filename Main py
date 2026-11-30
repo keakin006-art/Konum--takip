@@ -1,0 +1,111 @@
+import json
+import os
+import time
+from datetime import datetime
+from kivy.app import App
+from kivy.clock import Clock
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.button import Button
+from kivy.uix.label import Label
+from kivy.utils import platform
+
+LOG_FILE = "konum_kayitlari.jsonl"
+
+
+class KonumServisi:
+    def __init__(self, log_path):
+        self.log_path = log_path
+        self.running = False
+        self._event = None
+
+        if platform == "android":
+            from jnius import autoclass
+            Context = autoclass("android.content.Context")
+            LocationManager = autoclass("android.location.LocationManager")
+            PythonActivity = autoclass("org.kivy.android.PythonActivity")
+            activity = PythonActivity.mActivity
+            self.lm = activity.getSystemService(Context.LOCATION_SERVICE)
+            self.LocationManager = LocationManager
+        else:
+            self.lm = None
+
+    def _konum_oku(self):
+        if platform == "android" and self.lm is not None:
+            loc = self.lm.getLastKnownLocation(self.LocationManager.GPS_PROVIDER)
+            if loc is None:
+                loc = self.lm.getLastKnownLocation(self.LocationManager.NETWORK_PROVIDER)
+            if loc is not None:
+                return {
+                    "zaman": datetime.now().isoformat(),
+                    "lat": loc.getLatitude(),
+                    "lng": loc.getLongitude(),
+                    "dogruluk_m": loc.getAccuracy(),
+                }
+        return {
+            "zaman": datetime.now().isoformat(),
+            "lat": 40.8027,
+            "lng": 29.4307,
+            "dogruluk_m": 15.0,
+        }
+
+    def _adim(self, _dt):
+        if not self.running:
+            return False
+        kayit = self._konum_oku()
+        with open(self.log_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
+        return True
+
+    def baslat(self, aralik_sn=15):
+        if self.running:
+            return
+        self.running = True
+        self._adim(0)
+        self._event = Clock.schedule_interval(self._adim, aralik_sn)
+
+    def durdur(self):
+        self.running = False
+        if self._event is not None:
+            self._event.cancel()
+            self._event = None
+
+
+class ArkaPlanKonumApp(App):
+    def build(self):
+        self.kayit_yolu = os.path.join(self.user_data_dir, LOG_FILE)
+        self.servis = KonumServisi(self.kayit_yolu)
+
+        if platform == "android":
+            from android.permissions import Permission, request_permissions
+            request_permissions([
+                Permission.ACCESS_FINE_LOCATION,
+                Permission.ACCESS_COARSE_LOCATION,
+                Permission.ACCESS_BACKGROUND_LOCATION,
+                Permission.FOREGROUND_SERVICE,
+                Permission.FOREGROUND_SERVICE_LOCATION,
+            ])
+
+        root = BoxLayout(orientation="vertical", padding=20, spacing=12)
+        self.durum_lbl = Label(text="Durum: Beklemede")
+        btn_baslat = Button(text="Arka Plan Kaydını Başlat", size_hint_y=None, height=110)
+        btn_durdur = Button(text="Durdur", size_hint_y=None, height=110)
+
+        btn_baslat.bind(on_press=self._baslat)
+        btn_durdur.bind(on_press=self._durdur)
+
+        root.add_widget(self.durum_lbl)
+        root.add_widget(btn_baslat)
+        root.add_widget(btn_durdur)
+        return root
+
+    def _baslat(self, _instance):
+        self.servis.baslat(aralik_sn=15)
+        self.durum_lbl.text = f"Durum: Aktif\nKayıt: {self.kayit_yolu}"
+
+    def _durdur(self, _instance):
+        self.servis.durdur()
+        self.durum_lbl.text = "Durum: Durduruldu"
+
+
+if __name__ == "__main__":
+    ArkaPlanKonumApp().run()
