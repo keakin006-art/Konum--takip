@@ -1,40 +1,33 @@
 name: Build APK
-
 on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
-
+push:
+branches: [ main, master ]
+workflow_dispatch:
 jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Depoyu indir
-        uses: actions/checkout@v4
-
-      - name: Python kur
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Java kur
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Sistem paketlerini kur
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y buildozer
-
-      - name: APK Derle
-        run: |
-          buildozer android debug
-
-      - name: APK Dosyasını Yükle
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-debug
-          path: bin/*.apk
+build:
+runs-on: ubuntu-latest
+steps:
+- name: Depoyu indir
+uses: actions/checkout@v4
+- name: Python kur
+uses: actions/setup-python@v5
+with:
+python-version: '3.10'
+- name: Java kur
+uses: actions/setup-java@v3
+with:
+distribution: 'temurin'
+java-version: '17'
+- name: Sistem paketlerini yükle
+run: |
+sudo apt-get update
+sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip build-essential ccache libncurses5:i386 libstdc++6:i386 libgtk2.0-0:i386 libpatchelf-elfutils
+- name: APK Derle
+run: |
+pip install --upgrade buildozer
+buildozer android debug
+- name: APK Dosyasını Kaydet
+uses: actions/upload-artifact@v4
+with:
+name: app-debug
+path: bin/*.apk
