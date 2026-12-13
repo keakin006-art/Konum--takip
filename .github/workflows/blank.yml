@@ -26,13 +26,31 @@ jobs:
       - name: Sistem paketlerini yükle
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+          sudo apt-get install -y \
+            git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config \
+            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev \
+            libgl1-mesa-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev
+
+      - name: Buildozer ve gereksinimleri yükle
+        run: |
+          pip install --upgrade pip
+          pip install buildozer python-for-android cython virtualenv
+
+      - name: Buildozer ayarlarını kontrol et
+        run: |
+          if [ ! -f buildozer.spec ]; then
+            echo "buildozer.spec dosyası bulunamadı!"
+            exit 1
+          fi
+          # buildozer.spec içinde android.api, android.ndk_version gibi değerlerin doğru olduğundan emin olun
 
       - name: APK Derle
-      -uses: ArtemSBulgakov/buildozer-action'
+        run: |
+          buildozer android debug
 
-      -name: APK Dosyasını Kaydet
-      uses: actions/upload-artifact@v4
-      with:
-      name: app-debug
-      path: bin/*.apk
+      - name: APK Dosyasını Kaydet
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: bin/*.apk
+          
