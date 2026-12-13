@@ -1,109 +1,46 @@
 [app]
 
-# (str) Title of your application
+# Uygulama başlığı
 title = Konum Takipçi
 
-# (str) Package name
+# Paket adı (boşluk ve Türkçe karakter içermemeli)
 package.name = konum_takip
 
-# (str) Package domain (needed for android/ios packaging)
+# Paket alan adı
 package.domain = org.takipci
 
-# (str) Source code where the main.py lives
+# Ana Python dosyasının olduğu dizin
 source.dir = .
 
-# (list) Source files to include (let empty to include all the files)
+# Dahil edilecek dosya uzantıları
 source.include_exts = py,png,jpg,kv,atlas
 
-# (str) Application versioning (method 1)
+# Versiyon
 version = 0.1
 
-# (list) Application requirements
-# comma separated e.g. requirements = sqlite3,kivy
+# Gerekli kütüphaneler
 requirements = python3,kivy,pyjnius,android
 
-# (str) Supported orientation (one of landscape, sensorLandscape, portrait or all)
+# Yönelim
 orientation = portrait
 
-# (bool) Indicate if the application should be fullscreen or not
+# Tam ekran modu
 fullscreen = 0
 
-# (list) Permissions
-# Android permissions for location tracking and foreground service
+# Gerekli izinler (Arka plan takibi için kritik)
 android.permissions = INTERNET,ACCESS_FINE_LOCATION,ACCESS_COARSE_LOCATION,ACCESS_BACKGROUND_LOCATION,FOREGROUND_SERVICE,FOREGROUND_SERVICE_LOCATION,POST_NOTIFICATIONS
 
-# (str) The Android API version to target
-# Android 13 (API 33) is recommended for background location support
+# Hedef Android API sürümü (Android 13 için 33)
 android.api = 33
 android.minapi = 26
 
-# (str) The Android NDK version to use
+# NDK Sürümü
 android.ndk = 25b
 
-# (int) Target Android version (default: 21)
-# android.target_api = 33
-
-# (str) The name of the application icon
+# İkon (opsiyonel)
 # android.icon = @drawable/icon
 
-# (str) The name of the application splash screen
+# Splash ekranı (opsiyonel)
 # android.splash_image = @drawable/splash
 
-# (str) The name of the application launch screen
-# android.launch_mode = singleTop
-
-# (str) The name of the application activity
-# android.activity_name = .PythonActivity
-
-# (str) The name of the application service
-# android.service_name = .LocationTrackingService
-
-# (str) The name of the application receiver
-# android.receiver_name = .BootReceiver
-
-# (str) The name of the application provider
-# android.provider_name = .ContentProvider
-
-# (str) The name of the application content
-# android.content_name = .ContentProvider
-
-# (str) The name of the application broadcast
-# android.broadcast_name = .BroadcastReceiver
-
-# (str) The name of the application intent filter
-# android.intent_filter_name = .IntentFilter
-
-# (str) The name of the application meta data
-# android.meta_data_name = .MetaData
-
-# (str) The name of the application permission
-# android.permission_name = .Permission
-
-# (str) The name of the application feature
-# android.feature_name = .Feature
-
-# (str) The name of the application library
-# android.library_name = .Library
-
-# (str) The name of the application resource
-# android.resource_name = .Resource
-
-# (str) The name of the application asset
-# android.asset_name = .Asset
-
-# (str) The name of the application file
-# android.file_name = .File
-
-# (str) The name of the application directory
-# android.directory_name = .Directory
-
-# (str) The name of the application path
-# android.path_name = .Path
-
-# (str) The name of the application url
-# android.url_name = .Url
-
-# (str) The name of the application domain
-# android.domain_name = .Domain
-
-# (str) The name of
+# Diğer ayarlar varsayılan kalabilir, aşağıdaki gereksiz örnekler kaldırılmıştır.
