@@ -1,10 +1,30 @@
 [app]
-# ... diğer ayarlar ...
-requirements = python3,kivy,plyer
-android.permissions = INTERNET,ACCESS_FINE_LOCATION,ACCESS_COARSE_LOCATION,FOREGROUND_SERVICE
+title = Konum Takipçi
+package.name = konum_takip
+package.domain = org.test
+source.dir = .
+source.include_exts = py,png,jpg,kv,atlas
+version = 0.1
+requirements = python3,kivy,plyer,jnius
+orientation = portrait
+osx.python_version = 3
+osx.kivy_version = 1.9.1
+fullscreen = 0
+keep_screen_on = 0
+android.permissions = INTERNET,ACCESS_FINE_LOCATION,ACCESS_COARSE_LOCATION,FOREGROUND_SERVICE,ACCESS_BACKGROUND_LOCATION
 android.api = 33
 android.minapi = 21
-android.ndk = 25
-android.sdk = 24
-android.bootstrap = sdl2
-android.archs = arm64-v8a
+android.ndk = 25b
+android.sdk = 28
+android.support = androidx
+android.gradle_dependencies = androidx.core:core-ktx:1.9.0
+android.entrypoint = main
+p4a.branch = master
+p4a.local_recipes = ./p4a-recipes
+p4a.dist_dir = ./dist
+p4a.bootstrap = sdl2
+p4a.build_dir = ./build
+p4a.aarch64 = 1
+p4a.armv7 = 1
+p4a.x86_64 = 0
+p4a.x86 = 0
