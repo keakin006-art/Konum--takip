@@ -42,6 +42,7 @@ class KonumTakipApp(App):
  from jnius import autoclass
  PythonService = autoclass('org.kivy.android.PythonService')
  intent = PythonService.mServiceIntent
+ # Servis dosyasının adını doğru şekilde ekliyoruz
  intent.putExtra("android.service.start", "service.py")
  PythonService.startService(intent)
  self.durum_lbl.text = "Durum: Servis Başlatıldı\nEkranı kapatabilirsin."
@@ -50,6 +51,7 @@ class KonumTakipApp(App):
  self.durum_lbl.text = f"Hata: {str(e)}\nBuildozer kontrolü yapın."
  Logger.error(f"Servis Başlatma Hatası: {e}")
  else:
+ # Android dışı cihazlar için mesaj
  self.durum_lbl.text = "Bu özellik sadece Android'de çalışır.\nLütfen gerçek cihazda test edin."
 
  def _durdur(self, instance):
